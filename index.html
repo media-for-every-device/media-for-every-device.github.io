@@ -49,8 +49,11 @@ footer{padding:30px 0;text-align:center;color:var(--mut);font-size:15px}
   <img class="logo" src="favicon.ico" alt="סמל התוכנה">
   <h1>מדיה לכל מכשיר</h1>
   <p class="sub">מורידים וממירים סרטונים, שמע ותמונות לכל מכשיר: מטלפון נוקיה ישן ועד ווטסאפ. הכול בעברית, בארבע לחיצות.</p>
-  <a class="btn" id="dl" href="#">⬇ הורדה חינם ל-Windows</a>
-  <div class="small">קובץ התקנה אחד · עובד גם בלי אינטרנט אחרי ההתקנה · Windows 10 ו-11</div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+    <a class="btn" id="dl" href="#">⬇ הורדה למחשב (Windows)</a>
+    <a class="btn" id="apk1" href="#">⬇ הורדה לפלאפון (אנדרואיד)</a>
+  </div>
+  <div class="small">למחשב: Windows 10 ו-11 · לפלאפון: אנדרואיד 10 ומעלה · חינמי, ועובד גם בלי אינטרנט אחרי ההתקנה (חוץ מהורדה מקישורים)</div>
 </div></header>
 
 <section><div class="wrap">
@@ -90,11 +93,15 @@ footer{padding:30px 0;text-align:center;color:var(--mut);font-size:15px}
     <li>פותחים מתפריט התחל: "מדיה לכל מכשיר".</li>
   </ol>
   <div class="note"><b>אזהרת Windows:</b> קובץ ההתקנה עדיין אינו חתום דיגיטלית, ולכן Windows עשוי להציג "Windows protected your PC". לוחצים "מידע נוסף" ואז "הפעל בכל זאת".</div>
+  <div class="note"><b>התקנה בפלאפון (אנדרואיד):</b> אחרי ההורדה פותחים את הקובץ. אם הטלפון שואל, מאשרים "התקנה ממקור לא מוכר" ולוחצים "התקן". האפליקציה לא מהחנות של גוגל, ולכן יופיע אישור כזה.</div>
   <p class="small">מורידים רק תוכן שיש לכם הרשאה להוריד.</p>
-  <p style="text-align:center;margin-top:26px"><a class="btn" id="dl2" href="#">⬇ הורדה חינם</a></p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px">
+    <a class="btn" id="dl2" href="#">⬇ הורדה למחשב (Windows)</a>
+    <a class="btn" id="apk2" href="#">⬇ הורדה לפלאפון (אנדרואיד)</a>
+  </div>
 </div></section>
 
-<footer><div class="wrap">מדיה לכל מכשיר · תוכנה חינמית ל-Windows<br>פותח על ידי יהודה לוז · טלפון: <a href="tel:0559116455" dir="ltr">055-9116455</a></div></footer>
+<footer><div class="wrap">מדיה לכל מכשיר · תוכנה חינמית ל-Windows ולאנדרואיד<br>פותח על ידי יהודה לוז · טלפון: <a href="tel:0559116455" dir="ltr">055-9116455</a></div></footer>
 
 <script>
 // >>> כאן מדביקים את קישור ההורדה של קובץ ההתקנה (למשל קישור מ-GitHub Releases) <<<
@@ -103,6 +110,11 @@ var DOWNLOAD_URL = "https://github.com/media-for-every-device/mediaforeverydevic
   var a = document.getElementById(id);
   if (DOWNLOAD_URL) { a.href = DOWNLOAD_URL; }
   else { a.href = "#"; a.addEventListener("click", function(e){ e.preventDefault(); alert("קישור ההורדה עדיין לא הוגדר באתר."); }); }
+});
+var APK_URL = "https://github.com/media-for-every-device/media-for-every-device.github.io/releases/latest/download/MediaForEveryDevice.apk";
+["apk1","apk2"].forEach(function(id){
+  var a = document.getElementById(id);
+  if (a) a.href = APK_URL;
 });
 </script>
 </body>
